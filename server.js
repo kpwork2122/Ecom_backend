@@ -27,5 +27,8 @@ app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/uploads", express.static("uploads"));
+app.get("/", (req, res) => {
+  res.send("API is running 🚀");
+});
 
 app.listen(PORT, () => console.log(`Server running on Url: http://localhost:${PORT}`));
