@@ -1,17 +1,14 @@
 import multer from "multer";
-import path from "path";
+import { CloudinaryStorage } from "multer-storage-cloudinary";
+import cloudinary from "../config/cloudinary.js";
 
 // Storage config
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/"); // folder where images will be stored
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    
-    // file name = productName + timestamp + extension
-    cb(null, req.body.name.replace(/\s+/g, "_") + "_" + Date.now() + ext);
-  }
+const storage = new CloudinaryStorage({
+   cloudinary,
+    params: {
+      folder: "ecommerce",
+      allowed_formats: ["jpg", "png", "jpeg"],
+    },
 });
 
 const upload = multer({ storage });

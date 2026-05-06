@@ -31,6 +31,7 @@ router.get("/:id", async (req, res) => {
 // Add product - admin only
 router.post("/", protect, adminOnly, upload.single("image"), async (req, res) => {
   try {
+    const imageUrl = req.file.path; // Cloudinary URL
     const { name, description, price, category, stock } = req.body
 
     const product = new Product({
@@ -39,7 +40,7 @@ router.post("/", protect, adminOnly, upload.single("image"), async (req, res) =>
       price,
       category,
       stock,
-      image: req.file ? req.file.filename : "no-image.jpg"
+      image: imageUrl
     })
 
     await product.save()
